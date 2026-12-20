@@ -1,6 +1,6 @@
 # PickIt — Sisteme Robotizate pentru Reciclarea Polimerilor
 
-> **Notă:** Concept academic / demonstrativ (în stadiu fictiv), realizat în cadrul **Universității Transilvania din Brașov (UNITBV)**, Facultatea de Inginerie Electrică și Știința Calculatoarelor, specializarea Robotică (Grupa 4LF861, Anul I — *Comunicare și Etică Profesională*)[cite: 4, 19].
+> **Notă:** Concept academic / demonstrativ (în stadiu fictiv), realizat în cadrul **Universității Transilvania din Brașov (UNITBV)**, Facultatea de Inginerie Electrică și Știința Calculatoarelor, specializarea Robotică.
 
 Prezentare online: [https://tudor-halasag.github.io/pick.it](https://tudor-halasag.github.io/pick.it)
 
