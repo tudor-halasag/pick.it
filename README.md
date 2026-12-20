@@ -6,29 +6,29 @@ Prezentare online: [https://tudor-halasag.github.io/pick.it](https://tudor-halas
 
 ## Despre proiect
 
-**PickIt** ilustrează o celulă robotizată concepută pentru a prelua deșeuri din plastic, a le sorta automat și a le transforma într-un flux pregătit pentru obținerea filamentului destinat imprimării 3D[cite: 19, 20].
+**PickIt** ilustrează o celulă robotizată concepută pentru a prelua deșeuri din plastic, a le sorta automat și a le transforma într-un flux pregătit pentru obținerea filamentului destinat imprimării 3D.
 
 ### Indicatori generali
-- **99.2%** — Puritate sortare NIR + AI[cite: 16, 19]
-- **3× Mai Rapid** — Cadență față de operator uman[cite: 16, 19]
-- **24/7** — Operare continuă fără oboseală[cite: 16, 19]
+- **99.2%** — Puritate sortare NIR + AI
+- **3× Mai Rapid** — Cadență față de operator uman
+- **24/7** — Operare continuă fără oboseală
 
 ### Fluxul ilustrat
-1. **Alimentare & compactare** — transport pe bandă rulantă și pregătire mecanică[cite: 19, 20].
-2. **Scanare NIR + AI** — identificare optică a materialului[cite: 19, 20].
-3. **Sortare & transfer robotizat (PickIt)** — manipulare automată pe flux[cite: 19, 20].
-4. **Extrudare & bobinare** — trecere spre filament utilizabil la imprimarea 3D[cite: 19, 20].
+1. **Alimentare & compactare** — transport pe bandă rulantă și pregătire mecanică.
+2. **Scanare NIR + AI** — identificare optică a materialului.
+3. **Sortare & transfer robotizat (PickIt)** — manipulare automată pe flux.
+4. **Extrudare & bobinare** — trecere spre filament utilizabil la imprimarea 3D.
 
 ## Echipa
-- CORCODEL Roberto[cite: 4, 19]
-- DUMITRESCU Ioan Adrian[cite: 4, 19]
-- GAVRILOIU Alexei Luca[cite: 4, 19]
-- HĂLĂȘAG Tudor Andrei[cite: 4, 19]
+- CORCODEL Roberto
+- DUMITRESCU Ioan Adrian
+- GAVRILOIU Alexei Luca
+- HĂLĂȘAG Tudor Andrei
 
 ## Structura repository-ului (șablon)
-- `index.html` — pagina principală de prezentare[cite: 21]
-- `config/site.config.js` — metadate și configurări de site[cite: 21]
-- `styles/` — foi de stil (`tokens.css`, `base.css`, `components.css`)[cite: 21]
-- `scripts/main.js` — logică client-side[cite: 21]
-- `assets/` — resurse vizuale (poster, flyer, ilustrații)[cite: 21]
-- `.github/workflows/deploy.yml` — publicare automată pe GitHub Pages[cite: 21]
+- `index.html` — pagina principală de prezentare
+- `config/site.config.js` — metadate și configurări de site
+- `styles/` — foi de stil (`tokens.css`, `base.css`, `components.css`)
+- `scripts/main.js` — logică client-side
+- `assets/` — resurse vizuale (poster, flyer, ilustrații)
+- `.github/workflows/deploy.yml` — publicare automată pe GitHub Pages
