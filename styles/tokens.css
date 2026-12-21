@@ -1,0 +1,163 @@
+/* ╔══════════════════════════════════════════════════════╗
+   ║              DESIGN TOKENS                          ║
+   ║  All visual decisions live here as CSS variables.   ║
+   ║  Change a token → changes the entire site.          ║
+   ╚══════════════════════════════════════════════════════╝ */
+
+/* ─── Fonts ─────────────────────────────────────────────
+   Swap font URLs and variable names to change typefaces.
+   --font-display : headings, labels, hero name
+   --font-body    : body copy, inputs, buttons
+──────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');
+
+:root {
+
+  /* ── Palette (dark theme, default — matches the flyer) ─ */
+  --color-bg:          #0A1322;          /* page background                */
+  --color-bg-deep:     #0F1D33;          /* hero & gradient anchor         */
+  --color-primary:     #FE7F2D;          /* brand / interactive (orange)   */
+  --color-primary-dim: rgba(254,127,45,0.14);
+  --color-primary-mid: #B85A1E;          /* mid-tone                       */
+  --color-primary-hi:  #FFC9A3;          /* light highlight                */
+  --color-glow:        #1B3A63;          /* blue glow used by the bg       */
+
+  /* Data colours (KPI cards) */
+  --kpi-teal:          #2CC4A8;
+  --kpi-ink:           #FFFFFF;
+  --kpi-red:           #FF5C7C;
+
+  /* Surfaces */
+  --color-surface:     rgba(8, 16, 30, 0.72);
+  --color-surface-card:rgba(10, 19, 34, 0.80);
+  --color-overlay:     rgba(8, 16, 30, 0.50);   /* outline buttons, hero pill  */
+  --color-input-bg:    rgba(8, 16, 30, 0.55);
+  --color-nav-solid:   rgba(8, 16, 30, 0.92);
+  --color-menu-bg:     rgba(6, 12, 24, 0.97);
+  --color-footer-bg:   rgba(8, 16, 30, 0.45);
+  --color-btn-outline: rgba(255,255,255,0.30);
+
+  /* Borders */
+  --color-border:      rgba(150,180,220,0.16);
+  --color-border-hi:   rgba(254,127,45,0.42);
+
+  /* Text */
+  --color-text:        #ffffff;
+  --color-text-sec:    rgba(220, 232, 248, 0.86);
+  --color-text-muted:  rgba(190, 208, 232, 0.58);
+  --color-tagline:     var(--color-primary-hi);
+  --shadow-text:       0 4px 30px rgba(0,0,0,0.55);
+
+  /* ── Typography ─────────────────────────────────────── */
+  --font-display:      'Exo 2', sans-serif;
+  --font-body:         'DM Sans', sans-serif;
+
+  --text-xs:   0.72rem;
+  --text-sm:   0.82rem;
+  --text-base: 0.95rem;
+  --text-md:   1.05rem;
+  --text-lg:   1.15rem;
+  --text-xl:   1.35rem;
+  --text-2xl:  clamp(2rem, 4vw, 3rem);
+  --text-hero: clamp(3.4rem, 10vw, 6.5rem);
+  --text-kpi:  clamp(2.8rem, 6vw, 4.2rem);
+
+  --weight-light:  300;
+  --weight-reg:    400;
+  --weight-mid:    500;
+  --weight-semi:   600;
+  --weight-bold:   700;
+  --weight-black:  800;
+  --weight-xblack: 900;
+
+  --leading-tight:  1.1;
+  --leading-snug:   1.3;
+  --leading-normal: 1.65;
+  --leading-loose:  1.78;
+
+  /* ── Spacing scale ──────────────────────────────────── */
+  --sp-1:  0.25rem;
+  --sp-2:  0.5rem;
+  --sp-3:  0.75rem;
+  --sp-4:  1rem;
+  --sp-5:  1.25rem;
+  --sp-6:  1.5rem;
+  --sp-8:  2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-20: 5rem;
+  --sp-24: 6rem;
+  --sp-32: 8rem;
+
+  /* ── Border radius ──────────────────────────────────── */
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   14px;
+  --radius-xl:   20px;
+  --radius-2xl:  22px;
+  --radius-3xl:  28px;
+  --radius-full: 9999px;
+
+  /* ── Shadows ────────────────────────────────────────── */
+  --shadow-sm:   0 4px 16px rgba(0,0,0,0.25);
+  --shadow-md:   0 8px 32px rgba(0,0,0,0.35);
+  --shadow-lg:   0 16px 48px rgba(0,0,0,0.40);
+  --shadow-accent: 0 8px 24px rgba(254,127,45,0.35);
+
+  /* ── Layout ─────────────────────────────────────────── */
+  --nav-h:        80px;
+  --container-w:  1140px;
+  --section-py:   100px;
+
+  /* ── Easing ─────────────────────────────────────────── */
+  --ease:         cubic-bezier(0.16,1,0.3,1);
+  --ease-bounce:  cubic-bezier(0.34,1.56,0.64,1);
+
+  /* ── Background gradient ─────────────────────────────
+     Pure CSS (no JS). Blue glow on top, faint orange glow
+     bottom-right. Replace with any gradient or image URL.
+  ──────────────────────────────────────────────────────── */
+  --bg-gradient:
+    radial-gradient(ellipse 90% 65% at 50% -10%, var(--color-glow) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, rgba(254,127,45,0.10) 0%, transparent 70%),
+    linear-gradient(180deg, var(--color-bg-deep) 0%, var(--color-bg) 100%);
+  --grid-line: rgba(150,180,220,0.06);
+}
+
+/* ─── Light theme overrides (matches the poster) ─────── */
+[data-theme="light"] {
+  --color-bg:           #E9EFF7;
+  --color-bg-deep:      #F3F7FC;
+  --color-glow:         #BBD0EA;
+  --color-primary:      #C4560C;
+  --color-primary-dim:  rgba(196,86,12,0.10);
+  --color-primary-mid:  #E06A1B;
+  --color-primary-hi:   #8F3C05;
+  --kpi-teal:           #0E8F78;
+  --kpi-ink:            #0A1322;
+  --kpi-red:            #D4204A;
+  --color-surface:      rgba(243,247,252,0.78);
+  --color-surface-card: rgba(255,255,255,0.86);
+  --color-overlay:      rgba(255,255,255,0.65);
+  --color-input-bg:     rgba(255,255,255,0.70);
+  --color-nav-solid:    rgba(233,239,247,0.92);
+  --color-menu-bg:      rgba(243,247,252,0.97);
+  --color-footer-bg:    rgba(243,247,252,0.60);
+  --color-btn-outline:  rgba(10,19,34,0.30);
+  --color-border:       rgba(15,29,51,0.14);
+  --color-border-hi:    rgba(196,86,12,0.45);
+  --color-text:         #0A1322;
+  --color-text-sec:     rgba(10,19,34,0.78);
+  --color-text-muted:   rgba(10,19,34,0.56);
+  --color-tagline:      var(--color-primary);
+  --shadow-text:        none;
+  --shadow-sm:          0 4px 16px rgba(15,29,51,0.10);
+  --shadow-md:          0 8px 32px rgba(15,29,51,0.14);
+  --shadow-lg:          0 16px 48px rgba(15,29,51,0.16);
+  --shadow-accent:      0 8px 24px rgba(196,86,12,0.28);
+  --grid-line:          rgba(15,29,51,0.06);
+  --bg-gradient:
+    radial-gradient(ellipse 90% 65% at 50% -10%, var(--color-glow) 0%, transparent 70%),
+    linear-gradient(180deg, var(--color-bg-deep) 0%, var(--color-bg) 100%);
+}

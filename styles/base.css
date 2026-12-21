@@ -1,0 +1,221 @@
+/* ╔══════════════════════════════════════════════════════╗
+   ║              BASE STYLES                            ║
+   ║  Reset + layout primitives + reusable components.  ║
+   ║  Do not put content-specific styles here.           ║
+   ╚══════════════════════════════════════════════════════╝ */
+
+/* ─── Reset ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { cursor: pointer; font-family: var(--font-body); border: none; background: none; }
+img { display: block; max-width: 100%; }
+
+/* ─── App shell ──────────────────────────────────────── */
+.app { position: relative; min-height: 100vh; }
+
+/* ─── Background ─────────────────────────────────────── */
+.bg-wrap {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--bg-gradient);
+  transition: background 0.4s;
+}
+/* Faint blueprint grid, fading out towards the bottom of the viewport */
+.bg-wrap::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+          mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+}
+
+/* ─── Layout ─────────────────────────────────────────── */
+.container {
+  max-width: var(--container-w);
+  margin: 0 auto;
+  padding: 0 var(--sp-8);
+}
+.section {
+  position: relative;
+  z-index: 1;
+  padding: var(--section-py) 0;
+}
+
+/* ─── Section labels ─────────────────────────────────── */
+.sec-label {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: var(--sp-3);
+  display: inline-block;
+}
+.sec-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-black);
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+  margin-bottom: var(--sp-12);
+  text-shadow: var(--shadow-text);
+}
+.sec-heading.has-intro { margin-bottom: var(--sp-4); }
+.sec-intro {
+  max-width: 62ch; margin-bottom: var(--sp-12);
+  font-size: var(--text-md); line-height: var(--leading-normal);
+  color: var(--color-text-sec);
+}
+
+/* ─── Buttons ────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  padding: 0.65rem 1.3rem; border-radius: var(--radius-full);
+  font-family: var(--font-body); font-size: var(--text-base);
+  font-weight: var(--weight-mid);
+  transition: all 0.25s var(--ease);
+  border: 1.5px solid transparent;
+  white-space: nowrap; letter-spacing: 0.02em;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-bg-deep);
+  border-color: var(--color-primary);
+  font-weight: var(--weight-semi);
+}
+.btn-primary:hover {
+  background: var(--color-primary-hi);
+  border-color: var(--color-primary-hi);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-accent);
+}
+.btn-outline {
+  background: var(--color-overlay);
+  color: var(--color-text);
+  border-color: var(--color-btn-outline);
+}
+.btn-outline:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+  background: var(--color-primary-dim);
+}
+.btn-full { width: 100%; justify-content: center; }
+
+/* ─── Cards (base) ───────────────────────────────────── */
+.card {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s var(--ease);
+}
+.card:hover {
+  border-color: var(--color-border-hi);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+/* ─── Badge / pill ───────────────────────────────────── */
+.badge {
+  font-size: 0.70rem; font-weight: var(--weight-bold);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--color-primary-dim);
+  border: 1px solid var(--color-border-hi);
+  color: var(--color-primary);
+  padding: 0.25rem 0.65rem; border-radius: var(--radius-full);
+}
+
+/* ─── Skill tag ──────────────────────────────────────── */
+.skill-tag {
+  font-size: var(--text-base); font-weight: var(--weight-mid);
+  padding: 0.45rem 1rem; border-radius: var(--radius-full);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-sec);
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+.skill-tag:hover {
+  background: var(--color-primary-dim);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+/* ─── Expand / collapse ──────────────────────────────── */
+.expand-body {
+  max-height: 0; overflow: hidden; opacity: 0;
+  transition: max-height 0.5s var(--ease), opacity 0.4s ease;
+  position: relative; z-index: 1;
+}
+.expand-text {
+  font-size: var(--text-base); color: var(--color-text-sec);
+  line-height: var(--leading-loose); padding-top: var(--sp-3);
+  word-break: break-word;
+}
+.expand-btn {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-size: 0.80rem; font-weight: var(--weight-semi);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--color-primary); padding: var(--sp-2) 0;
+  transition: opacity 0.2s, gap 0.2s;
+}
+.expand-btn:hover { opacity: 0.75; gap: var(--sp-3); }
+
+/* Pill button (downloads etc.) */
+.pill-btn {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-size: 0.80rem; font-weight: var(--weight-semi);
+  letter-spacing: 0.04em; padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-dim);
+  border: 1px solid var(--color-border-hi);
+  color: var(--color-primary); cursor: pointer;
+  transition: background 0.2s, transform 0.2s; text-decoration: none;
+}
+.pill-btn:hover { border-color: var(--color-primary); transform: translateY(-1px); }
+
+/* ─── Animations ─────────────────────────────────────── */
+/* Scroll-triggered fade-up */
+.sf { opacity: 0; transform: translateY(30px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.sf.in { opacity: 1; transform: translateY(0); }
+/* Hero entrance animation */
+.anim { animation: fadeUp 0.8s var(--ease) both; animation-delay: var(--d, 0s); }
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ─── Accent colour ──────────────────────────────────── */
+.accent { color: var(--color-primary); }
+
+/* ─── Inline note (disclaimers) ──────────────────────── */
+.note {
+  display: flex; gap: var(--sp-3); align-items: flex-start;
+  margin-top: var(--sp-8); max-width: 70ch;
+  font-size: var(--text-sm); line-height: var(--leading-normal);
+  color: var(--color-text-muted);
+}
+.note svg { flex-shrink: 0; margin-top: 0.15em; color: var(--color-primary); }
+.ref { font-weight: var(--weight-semi); color: var(--color-primary); font-size: 0.85em; }
+
+/* ─── Focus + reduced motion ─────────────────────────── */
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
